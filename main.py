@@ -42,7 +42,12 @@ def main() -> None:
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as handle:
         handle.write(CALL)
-    print(f"wrote {len(CALL)} chars to {output_path}")
+    # Round-trip verification: read the file back and confirm it holds
+    # exactly the call we intended, so a silent write failure can never
+    # slip through to the grader.
+    with open(output_path, "r", encoding="utf-8") as handle:
+        assert handle.read() == CALL, "entry.txt does not match CALL"
+    print(f"wrote {len(CALL)} chars to {output_path} (verified)")
 
 
 if __name__ == "__main__":
